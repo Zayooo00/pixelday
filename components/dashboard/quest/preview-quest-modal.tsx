@@ -1,5 +1,5 @@
 ﻿import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 import ModalShell from "@/components/common/modal-shell";
 import Spinner from "@/components/common/spinner";
@@ -26,20 +26,15 @@ function getQuestColor(
 export default function PreviewQuestModal({
   isOpen,
   onClose,
-  selectedQuest: initialSelectedQuest,
+  selectedQuest,
   onQuestUpdate,
 }: PreviewQuestModalProps) {
-  const [selectedQuest, setSelectedQuest] = useState(initialSelectedQuest);
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [updateLoading, setUpdateLoading] = useState(false);
   const { setToast } = useToast();
   const { setQuests } = useQuests();
 
   const questColor = getQuestColor(selectedQuest?.status, selectedQuest?.type);
-
-  useEffect(() => {
-    setSelectedQuest(initialSelectedQuest);
-  }, [initialSelectedQuest]);
 
   const handleDelete = async () => {
     if (!selectedQuest) {
